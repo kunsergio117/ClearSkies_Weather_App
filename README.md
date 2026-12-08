@@ -1,60 +1,42 @@
-### Sergio Gabriel Jiawei Kun
-### Final_project
+# ClearSkies â€” Django Weather Forecast & Geo-Blog Platform
 
-## Description
-Prototype Openweather API DJango web application. Currently contains a working forecast dashboard for temperature and humidity in the searched city or location in metric measurements and a blog post based on geographical location for users to interact.
-In the future there will be imperial units options and map oriented dashboards.
+A full-stack **Django 5** web application that integrates the **OpenWeatherMap API** for real-time city weather forecasts (temperature and humidity dashboards) alongside a location-oriented community blog (`blog` app) and interactive data visualizations.
 
-## Getting Started
+---
 
-### pip install instructions
-Ensure that the following lines are run for the program to function.
-This pip installs all the required packages listed in the requirements.txt file.
-```python
+## How It Was Built & Architecture
+
+- **Web Framework (`clearskies/`):** Built with **Django 5.0.4** using modular app separation:
+  - `main/`: Handles city weather search queries, API calls to OpenWeatherMap via `requests` with retry resilience (`tenacity`), and dashboard rendering (`templates/main/index.html`, `static/js/main.js`).
+  - `blog/`: Django models, views, and URL routing for location-based user blog posts and interaction, managed through Django's built-in admin and ORM.
+- **Data Visualization:** Configured with **Plotly** (`5.21.0`) and **Chart.js** (`pyChart.JS`) for rendering weather metrics cleanly in the browser.
+
+---
+
+## Tech Stack
+
+- **Backend:** Python 3.11, Django 5.0.4, SQLite (ORM)
+- **External API & Resilience:** OpenWeatherMap API, `requests`, `tenacity`
+- **Frontend & Charts:** HTML5, CSS3, JavaScript, Plotly, Chart.js
+
+---
+
+## Running Locally
+
+```bash
+# 1. Install dependencies
 pip install -r requirements.txt
-```
 
-### Dependencies
-
-* This version was developed using Python 3.11, and will run best in this version.
-* Other languages: html, Javascript, CSS
-
-### Installing
-* Python 3.11
-
-### Executing program
-Run the following in the bash terminal
-```
-pip install -r requirements.txt
-** This next line is to ensure you are in the final_project_SergioGabrielJiaweiKun/clearskies directory before continuing **
+# 2. Navigate to the Django project root
 cd clearskies
+
+# 3. Apply database migrations and create an admin user
 python manage.py makemigrations
 python manage.py migrate
-python manage.py createsuperuser (this will create the administrator login for your /admin side of your project)
+python manage.py createsuperuser
 
-(This next line brings your web application up and running)
+# 4. Start the development server
 python manage.py runserver
 ```
-Once running, you should be able to see the web application run in:
-http://127.0.0.1:8000/
-or
-http://127.0.0.1:8000/main/
-* If there is an error, please refer to the above required packages in order for the program to run smoothly.
 
-## Help
-
-## Authors
-
-Contributors names and contact info
-* Sergio Gabriel Jiawei Kun
-  * kunsergio117@outlook.com
-
-## Version History
-* 0.1
-    * Initial Release
-
-## License
-* No licencing
-## Acknowledgments
-* [DJango app tutorial](https://docs.djangoproject.com/en/4.2/intro/tutorial08/)
-* [OpenweatherAPI](https://openweathermap.org/api/one-call-3#current)
+Then open `http://127.0.0.1:8000/` in your browser (or `/admin` for the Django admin panel).
